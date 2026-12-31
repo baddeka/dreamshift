@@ -5,6 +5,7 @@
 // instead (ASCII only). Pure, no dependencies. Offsets are UTF-16 units.
 
 /** Letters that do not come apart under NFD, the final sigma, the apostrophes ’ (what a phone keyboard types) and ʼ,
+ *  the Kazakh letters that a Russian keyboard does not have (қ as к, ұ and ү as у; not і, as Ukrainian has і and и),
  *  the Lao and Thai letters that keyboards also type as two (ຳ ໜ ໝ ำ), and the Arabic-script letters that Arabic,
  *  Persian and Urdu keyboards type differently (Persian ی and Arabic ى as Arabic ي, Persian ک as Arabic ك, ة and Urdu
  *  ہ and ۃ as ه). Both cases of a letter, so the order with lower case does not matter. */
@@ -12,6 +13,8 @@ const SPECIAL = {
   ß: 'ss', ẞ: 'ss', æ: 'ae', Æ: 'ae', œ: 'oe', Œ: 'oe', ø: 'o', Ø: 'o', ł: 'l', Ł: 'l',
   đ: 'd', Đ: 'd', ð: 'd', Ð: 'd', þ: 'th', Þ: 'th', ı: 'i', İ: 'i', ς: 'σ',
   '’': "'", 'ʼ': "'",
+  ә: 'а', Ә: 'а', ғ: 'г', Ғ: 'г', қ: 'к', Қ: 'к', ң: 'н', Ң: 'н', ө: 'о', Ө: 'о',
+  ұ: 'у', Ұ: 'у', ү: 'у', Ү: 'у', һ: 'х', Һ: 'х',
   '\u0eb3': '\u0ecd\u0eb2', '\u0edc': '\u0eab\u0e99', '\u0edd': '\u0eab\u0ea1', '\u0e33': '\u0e4d\u0e32',
   '\u06cc': '\u064a', '\u0649': '\u064a', '\u06a9': '\u0643', '\u0629': '\u0647',
   '\u06c1': '\u0647', '\u06c3': '\u0647',
@@ -136,6 +139,7 @@ const GROUPED = /[\u1161-\u1175\u11a8-\u11c2\uff9e\uff9f]|(?![\u0300-\u036f\u064
 const SLOW = /[^\x00-\x7f]|[\t-\r]/gu
 
 /** Case- and accent-insensitive form: NFKD without accents (full-width and half-width forms as their plain letter),
+ *  the Kazakh letters ә→а, ғ→г, қ→к, ң→н, ө→о, ұ/ү→у, һ→х,
  *  ß→ss, æ→ae, œ→oe, ø→o, ł→l, đ/ð→d, þ→th, ı/İ→i, ’/ʼ→', digits of every script as 0–9, invisible format
  *  characters and the tatweel dropped, the Arabic-script pairs ی/ى→ي, ک→ك, ة/ہ/ۃ→ه, lower case, every whitespace a plain
  *  space. Compare only folded text with folded text. */

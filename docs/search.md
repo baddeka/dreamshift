@@ -14,6 +14,7 @@ overlap on the server). `ios/Dreamshift/SearchMatch.swift` and
 
 - **fold(text)** ignores case and accents. Unicode NFD with the combining accents (U+0300 to U+036F) taken off,
   plus the letters that do not come apart: ß/ẞ → ss, æ → ae, œ → oe, ø → o, ł → l, đ/ð → d, þ → th, ı/İ → i,
+  the Kazakh letters that a Russian keyboard does not have (ә → а, ғ → г, қ → к, ң → н, ө → о, ұ/ү → у, һ → х; not і),
   final ς → σ, the apostrophes ’/ʼ → ', and the Lao and Thai letters keyboards also type as two (ຳ, ໜ, ໝ, ำ; with a
   tone mark in either order). In every script, digits fold to ASCII digits (Persian ۱۴۰۴, Arabic-Indic ٢٠٢٦ and
   Devanagari ४ as 1404, 2026 and 4), and invisible format characters (zero-width non-joiner and joiner, bidi marks,
